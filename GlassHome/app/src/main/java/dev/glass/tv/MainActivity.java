@@ -535,6 +535,7 @@ public final class MainActivity extends Activity {
         int slot = top.size();
         top.add(t.hold(() -> beginMove("controls", slot)));
       }
+    top.add(0, new Panel.Item("Очистить ОЗУ", "", 2, this::cleanMemory));
     for (String id : store.list("widgets")) {
       int n = Integer.parseInt(id);
       if (n >= 0 && n < WIDGETS.length)
@@ -910,6 +911,7 @@ public final class MainActivity extends Activity {
           p.add("Wi-Fi", net, 0, () -> androidPage(Settings.ACTION_WIFI_SETTINGS));
           p.add("Bluetooth", "Настроить", 1, () -> androidPage(Settings.ACTION_BLUETOOTH_SETTINGS));
           p.add("Память", used, 2, () -> androidPage(Settings.ACTION_INTERNAL_STORAGE_SETTINGS));
+          p.add("Очистить ОЗУ", "Освободить память", 2, this::cleanMemory);
           p.add(
               "Затемнение",
               store.num("dim", 0) > 0 ? "Включено" : "Выключено",
@@ -1132,6 +1134,7 @@ public final class MainActivity extends Activity {
           p.add("Bluetooth", 1, () -> androidPage(Settings.ACTION_BLUETOOTH_SETTINGS));
           p.add("VPN", 3, () -> androidPage(Settings.ACTION_VPN_SETTINGS));
           p.add("Память", space, 2, () -> androidPage(Settings.ACTION_INTERNAL_STORAGE_SETTINGS));
+          p.add("Очистить ОЗУ", "Освободить память", 2, this::cleanMemory);
           p.add("Настройки экрана", 4, () -> androidPage(Settings.ACTION_DISPLAY_SETTINGS));
           p.add("Звук", 6, () -> androidPage(Settings.ACTION_SOUND_SETTINGS));
           p.add("Входы ТВ", 8, this::inputs);
@@ -1855,5 +1858,40 @@ public final class MainActivity extends Activity {
                   date.getDayOfMonth());
           d.show();
         });
+  }
+
+  void cleanMemory() {
+    ActivityManager am = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
+    if (am != null) {
+      String self = getPackageName();
+      for (android.content.pm.ApplicationInfo app : getPackageManager().getInstalledApplications(0)) {
+        if (!self.equals(app.packageName)) {
+          try {
+            am.killBackgroundProcesses(app.packageName);
+          } catch (SecurityException ignored) {
+          }
+        }
+      }
+      System.gc();
+      ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
+      am.getMemoryInfo(mi);
+      long availMb = mi.availMem / (1024L * 1024L);
+      toast("ОЗУ очищено · свободно " + availMb + " МБ");
+    } else {
+      System.gc();
+      toast("ОЗУ очищено");
+    }
+    if (view != null) view.invalidate();
+  }
+
+  String ramLabel() {
+    ActivityManager am = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
+    if (am != null) {
+      ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
+      am.getMemoryInfo(mi);
+      long availMb = mi.availMem / (1024L * 1024L);
+      return "Очистить ОЗУ · " + availMb + " МБ";
+    }
+    return "Очистить ОЗУ";
   }
 }
