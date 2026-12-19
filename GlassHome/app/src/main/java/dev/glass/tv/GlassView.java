@@ -373,17 +373,30 @@ final class GlassView extends View {
 
   void controls() {
     int n = a.top.size();
-    float x0 = 1228 - n * 63;
+    boolean hasRam = n > 0 && "Очистить ОЗУ".equals(a.top.get(0).label);
+    int rightCount = hasRam ? n - 1 : n;
+    float x0 = 1228 - rightCount * 63;
     for (int i = 0; i < n; i++) {
       Panel.Item t = a.top.get(i);
       boolean sel = a.currentRow == 0 && a.focus == i && a.menus.isEmpty();
+      if (hasRam && i == 0) {
+        RectF chip = rect(54, 50.5f, 250, 51);
+        fill(chip, 26, sel ? LIGHT : 0x28a1b7cf);
+        border(chip, 26, 1, 0x44ffffff);
+        int fg = sel ? DARK : LIGHT;
+        icon(t.icon, 80, 76, 20, fg);
+        text(a.ramLabel(), 100, 76, 16, 190, fg, false, medium);
+        hits.add(new Hit(chip, 0, i, t));
+        continue;
+      }
+      int ri = hasRam ? i - 1 : i;
       boolean compact = !s.yes("expanded", false);
-      float x = compact ? 1098.5f + (i - 2) * 66.5f : x0 + i * 63 + 32,
+      float x = compact ? 1098.5f + (ri - 2) * 66.5f : x0 + ri * 63 + 32,
           y = 76,
           r = sel ? 28 : 25.5f;
       if (compact) {
         float cursor = 786;
-        for (int j = 0; j < i; j++) cursor += a.top.get(j).icon == 14 ? 220 : 67;
+        for (int j = hasRam ? 1 : 0; j < i; j++) cursor += a.top.get(j).icon == 14 ? 220 : 67;
         x = cursor + (t.icon == 14 ? 92 : 25.5f);
       }
       if (compact && t.icon == 14) {
