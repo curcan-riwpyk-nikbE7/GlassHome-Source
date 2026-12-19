@@ -1,0 +1,31 @@
+Phosphor Icons @phosphor-icons/core 2.1.1 (MIT)
+https://github.com/phosphor-icons/core
+https://registry.npmjs.org/@phosphor-icons/core/-/core-2.1.1.tgz
+Verified SHA512: v4ARvrip4qBCImOE5rmPUylOEK4iiED9ZyKjcvzuezqMaiRASCHKcRIuvvxL/twvLpkfnEODCOJp5dM4eZilxQ==
+0: bold/wifi-high-bold.svg
+1: fill/bluetooth-fill.svg
+2: fill/memory-fill.svg
+3: fill/shield-fill.svg
+4: fill/sun-fill.svg
+5: fill/timer-fill.svg
+6: fill/sparkle-fill.svg
+7: bold/power-bold.svg
+8: bold/sign-in-bold.svg
+9: fill/folder-fill.svg
+10: fill/squares-four-fill.svg
+11: fill/gear-six-fill.svg
+12: regular/toggle-left.svg
+13: regular/toggle-right.svg
+14: fill/television-fill.svg
+
+15: regular/users-three.svg
+16: regular/calendar-blank.svg
+17: regular/archive.svg
+18: fill/cloud-fill.svg
+19: fill/cloud-snow-fill.svg
+20: fill/cloud-rain-fill.svg
+21: fill/cloud-fog-fill.svg
+22: fill/cloud-lightning-fill.svg
+23: fill/moon-fill.svg
+24: fill/cloud-sun-fill.svg
+25: fill/thermometer-simple-fill.svg
