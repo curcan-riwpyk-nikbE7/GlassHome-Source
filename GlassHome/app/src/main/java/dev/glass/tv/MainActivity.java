@@ -1661,12 +1661,20 @@ public final class MainActivity extends Activity {
           p.add(
               "Кинопоиск",
               14,
-              () ->
+              () -> {
+                if (!launchTvApp("ru.kinopoisk.yandex.tv"))
                   browse(
                       "https://www.kinopoisk.ru/"
                           + (f.link.matches("[0-9]+")
                               ? "film/" + f.link + "/"
-                              : "index.php?kp_query=" + query)));
+                              : "index.php?kp_query=" + query));
+              });
+          p.add(
+              "Lampa",
+              14,
+              () -> {
+                if (!launchTvApp("top.rootu.lampa")) toast("Lampa не установлена");
+              });
           p.add("Поиск в RUTUBE", 8, () -> browse("https://rutube.ru/search/?query=" + query));
           p.add(
               "Трейлер на YouTube",
@@ -1684,6 +1692,12 @@ public final class MainActivity extends Activity {
                 });
           }
         });
+  }
+
+  boolean launchTvApp(String pkg) {
+    Intent i = getPackageManager().getLeanbackLaunchIntentForPackage(pkg);
+    if (i == null) i = getPackageManager().getLaunchIntentForPackage(pkg);
+    return i != null && open(i);
   }
 
   void browse(String s) {
