@@ -1,0 +1,50 @@
+Glass Home — личная коллекция видеообоев, 7 ноября 2026
+
+Ролики опубликованы на Pexels с бесплатной лицензией (для ёлки у камина указана CC0):
+https://www.pexels.com/license/
+Она разрешает бесплатное использование и изменение, указание автора не обязательно.
+Это НЕ public domain: авторские права сохраняются. Нельзя перепродавать
+неизменённые файлы или распространять их на других фотостоках/платформах обоев.
+Коллекция подготовлена для личного телевизора владельца, не для публикации каталога.
+
+Осень — золотой парк. Pavel Danilyuk.
+https://www.pexels.com/video/park-in-autumn-5724860/
+https://videos.pexels.com/video-files/5724860/5724860-uhd_3840_2160_30fps.mp4
+
+Тыквенный вечер. Nathan J Hilton.
+https://www.pexels.com/video/a-lighted-candle-inside-a-pumpkin-toy-9653377/
+https://videos.pexels.com/video-files/9653377/9653377-hd_1920_1080_24fps.mp4
+
+Снежные вершины. Ricky Esquivel.
+https://www.pexels.com/video/snow-covered-mountain-under-blue-sky-2040063/
+https://videos.pexels.com/video-files/2040063/2040063-hd_1920_1080_24fps.mp4
+
+Ёлка у камина. Pixabay (страница Pexels помечена CC0).
+https://www.pexels.com/video/lighted-christmas-tree-855167/
+https://videos.pexels.com/video-files/855167/855167-hd_1920_1080_30fps.mp4
+
+Весна — цветущие ветви. Ryutaro Tsukata.
+https://www.pexels.com/video/cherry-blossoms-5471899/
+https://videos.pexels.com/video-files/5471899/5471899-uhd_3840_2160_30fps.mp4
+
+Весенние праздники — розовые тюльпаны. Mihaela Claudia Puscas.
+https://www.pexels.com/video/serene-field-of-pink-tulips-in-bloom-31936085/
+https://videos.pexels.com/video-files/31936085/13603274_3840_2160_24fps.mp4
+
+Лето — тропический берег. Asad Photo Maldives.
+https://www.pexels.com/video/beautiful-beach-resort-with-white-sand-1675442/
+https://videos.pexels.com/video-files/1675442/1675442-hd_1920_1080_30fps.mp4
+
+Лето — морской закат. Kübra Nûr Şahin.
+https://www.pexels.com/video/serene-ocean-waves-at-sunset-37809320/
+https://videos.pexels.com/video-files/37809320/16037616_3840_2160_60fps.mp4
+
+Обработка: 1920×1080, H.264 Main, 24 кадра/с, без аудио и метаданных источника,
+выбраны первые 5 секунд (или весь ролик, если короче), замедление в 2 раза;
+перекрёстное растворение 1 секунда на стыке петли. Готовые петли 7,7–9 секунд.
+Источники и готовые файлы хранятся раздельно. Контрольные суммы и результаты декодирования — ../build/video-checks.txt.
+Видео встроены в собственную локальную сборку. Дополнительные приложения,
+библиотеки, службы и разрешения на телевизоре для них не нужны.
+
+После отзыва владельца заменены зима, ёлка и летний берег. Прежние готовые
+варианты сохранены в replaced-v07, в сборку они не включаются.
