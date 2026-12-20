@@ -680,7 +680,7 @@ final class GlassView extends View {
     c.drawColor(0x53091320);
     RectF frame = rect(66, 46, 1132, 620);
     glass(frame, 20, 0x001d222c, 177);
-    fill(rect(333, 58, 851, 594), 13, 0xfb25282f);
+    fill(rect(333, 58, 851, 594), 13, 0x18ffffff);
     label("Glass Home Local", 92, 82, 20, 215, LIGHT);
     label("Настройки", 92, 109, 15, 202, SUB);
     paint.setColor(0x33ffffff);
@@ -733,7 +733,7 @@ final class GlassView extends View {
     if (p.pos < p.offset) p.offset = p.pos;
     p.offset = Math.max(0, Math.min(p.offset, count - visible));
     RectF sheet = rect(356, 150, 807, 57.5f * Math.min(count, visible));
-    fill(sheet, 12, 0xff32353c);
+    fill(sheet, 12, 0x331d222c);
     border(sheet, 12, 1, 0x1dffffff);
     for (int i = p.offset; i < Math.min(count, p.offset + visible); i++) {
       Panel.Item t = p.items.get(i);
@@ -766,9 +766,10 @@ final class GlassView extends View {
   }
 
   void applications(Panel p) {
-    c.drawColor(0x63081018);
+    c.drawColor(0x78060b12);
     RectF frame = rect(213, 117, 854, 513);
-    glass(frame, 24, 0x00232d37, 163);
+    fill(frame, 24, 0xcc141a24);
+    border(frame, 24, 1.5f, 0x38ffffff);
     label(p.title, 247, 146, 21, 597, LIGHT);
     int count = p.items.size(), rows = (count + 5) / 6, selected = p.pos / 6;
     text(
@@ -789,8 +790,8 @@ final class GlassView extends View {
       Panel.Item t = p.items.get(i);
       boolean sel = p.pos == i;
       RectF box = rect(x, y, 118, 125.5f);
-      fill(box, 17, sel ? 0x31ffffff : 0x11ffffff);
-      border(box, 17, sel ? 2 : 1, sel ? LIGHT : 0x1fffffff);
+      fill(box, 17, sel ? 0x42ffffff : 0x1effffff);
+      border(box, 17, sel ? 2 : 1, sel ? LIGHT : 0x24ffffff);
       c.save();
       Path mask = new Path();
       mask.addRoundRect(rect(x + 27, y + 13, 64, 64), 15, 15, Path.Direction.CW);
