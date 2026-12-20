@@ -519,6 +519,7 @@ public final class MainActivity extends Activity {
     options.put("time", new Panel.Item("Таймер сна", "", 5, this::sleepMenu));
     options.put("walls", new Panel.Item("Обои", "", 6, this::wallpapers));
     options.put("people", new Panel.Item("Профили", store.name(store.idx), 15, this::profiles));
+    options.put("update", new Panel.Item("Обновления", "GitHub", 4, this::checkGithubUpdate));
     options.put("gear", new Panel.Item("Настройки", "", 11, this::settings));
     if (!store.yes("expanded", false)) {
       options.clear();
@@ -925,6 +926,7 @@ public final class MainActivity extends Activity {
               volume + "% · громкость",
               30,
               () -> androidPage(Settings.ACTION_SOUND_SETTINGS));
+          p.add("Обновления", "GitHub", 4, this::checkGithubUpdate);
           p.add("Таймер сна", sleepAt == 0 ? "Выключен" : remaining(), 5, this::sleepMenu);
           p.add("Главный экран", "Настройки лаунчера", 28, this::settings);
           p.add(
@@ -1130,6 +1132,7 @@ public final class MainActivity extends Activity {
           p.add("Профили семьи", store.name(store.idx), 15, this::profiles);
           p.add("Таймер сна", 5, this::sleepMenu);
           p.add("Настройки устройства", 11, () -> androidPage(Settings.ACTION_SETTINGS));
+          p.add("Обновления", "Скачать с GitHub", 4, this::checkGithubUpdate);
           p.add("Настройки сети", net, 0, () -> androidPage(Settings.ACTION_WIFI_SETTINGS));
           p.add("Bluetooth", 1, () -> androidPage(Settings.ACTION_BLUETOOTH_SETTINGS));
           p.add("VPN", 3, () -> androidPage(Settings.ACTION_VPN_SETTINGS));
@@ -1138,6 +1141,7 @@ public final class MainActivity extends Activity {
           p.add("Настройки экрана", 4, () -> androidPage(Settings.ACTION_DISPLAY_SETTINGS));
           p.add("Звук", 6, () -> androidPage(Settings.ACTION_SOUND_SETTINGS));
           p.add("Входы ТВ", 8, this::inputs);
+          p.add("Обновления", "GitHub", 4, this::checkGithubUpdate);
           p.add("Файлы и USB", 9, () -> picker(FILE));
           p.add(
               "Приложения Android",
@@ -1153,6 +1157,82 @@ public final class MainActivity extends Activity {
                 refresh();
               });
         });
+  }
+
+  void checkGithubUpdate() {
+    toast("Проверка обновлений…");
+    new Thread(
+            () -> {
+              try {
+                java.net.HttpURLConnection conn =
+                    (java.net.HttpURLConnection)
+                        new java.net.URL(
+                                "https://api.github.com/repos/curcan-riwpyk-nikbE7/GlassHome-Source/releases/latest")
+                            .openConnection();
+                conn.setRequestProperty("User-Agent", "GlassHome-Updater");
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(10000);
+                if (conn.getResponseCode() != 200) {
+                  handler.post(() -> toast("Новых APK-релизов не найдено"));
+                  return;
+                }
+                java.io.BufferedReader reader =
+                    new java.io.BufferedReader(
+                        new java.io.InputStreamReader(conn.getInputStream()));
+                StringBuilder sb = new StringBuilder();
+                String line;
+                while ((line = reader.readLine()) != null) sb.append(line);
+                reader.close();
+                JSONObject json = new JSONObject(sb.toString());
+                JSONArray assets = json.optJSONArray("assets");
+                String apkUrl = null;
+                if (assets != null) {
+                  for (int i = 0; i < assets.length(); i++) {
+                    JSONObject asset = assets.optJSONObject(i);
+                    if (asset != null && asset.optString("name", "").endsWith(".apk")) {
+                      apkUrl = asset.optString("browser_download_url", "");
+                      break;
+                    }
+                  }
+                }
+                if (apkUrl == null || apkUrl.isEmpty()) {
+                  handler.post(() -> toast("Новых APK-релизов не найдено"));
+                  return;
+                }
+                handler.post(() -> toast("Скачивание обновления…"));
+                java.net.HttpURLConnection dlConn =
+                    (java.net.HttpURLConnection) new java.net.URL(apkUrl).openConnection();
+                dlConn.setRequestProperty("User-Agent", "GlassHome-Updater");
+                dlConn.setInstanceFollowRedirects(true);
+                dlConn.setConnectTimeout(15000);
+                dlConn.setReadTimeout(30000);
+                java.io.File outFile = new java.io.File(getExternalFilesDir(null), "update.apk");
+                try (java.io.InputStream in = dlConn.getInputStream();
+                    java.io.FileOutputStream out = new java.io.FileOutputStream(outFile)) {
+                  byte[] buf = new byte[8192];
+                  int len;
+                  while ((len = in.read(buf)) > 0) out.write(buf, 0, len);
+                }
+                handler.post(
+                    () -> {
+                      try {
+                        StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder().build());
+                        Intent intent = new Intent(Intent.ACTION_VIEW);
+                        intent.setDataAndType(
+                            Uri.fromFile(outFile), "application/vnd.android.package-archive");
+                        intent.addFlags(
+                            Intent.FLAG_ACTIVITY_NEW_TASK
+                                | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        startActivity(intent);
+                      } catch (Exception e) {
+                        toast("Ошибка установки: " + e.getMessage());
+                      }
+                    });
+              } catch (Exception e) {
+                handler.post(() -> toast("Ошибка проверки обновлений"));
+              }
+            })
+        .start();
   }
 
   void inputs() {
